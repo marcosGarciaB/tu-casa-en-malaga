@@ -5,6 +5,7 @@ import { CheckCircle2, Loader2, Star } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { submitReview } from "@/actions/reviews";
 import { ConsentCheckbox, Honeypot, PublicField, publicInput } from "@/components/forms/public-fields";
+import { Link } from "@/i18n/navigation";
 import type { FormState } from "@/lib/public-forms";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -84,7 +85,14 @@ export function ReviewForm() {
 
       <ConsentCheckbox
         error={fe.consent}
-        text={t("consent", { name: site.name })}
+        text={t.rich("consent", {
+          name: site.name,
+          link: (chunks) => (
+            <Link href="/legal/privacidad" target="_blank" className="font-medium text-foreground underline underline-offset-2">
+              {chunks}
+            </Link>
+          ),
+        })}
       />
 
       {state.error && (

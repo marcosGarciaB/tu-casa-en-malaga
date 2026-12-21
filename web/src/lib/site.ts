@@ -10,6 +10,16 @@ export const site = {
   whatsapp: "34600000000", // sin + ni espacios, como pide wa.me
   email: "hola@ejemplo.com",
   city: "Málaga",
+  // Datos legales del titular (aviso legal y privacidad). PROVISIONALES: hay que
+  // sustituirlos por los reales antes de publicar. Los textos entre corchetes se ven
+  // en la web tal cual, así que no se puede olvidar ninguno.
+  legal: {
+    owner: "[NOMBRE O RAZÓN SOCIAL DEL TITULAR]",
+    taxId: "[NIF/CIF]",
+    address: "[DOMICILIO COMPLETO]",
+    registry: "[DATOS DEL REGISTRO MERCANTIL, si es sociedad]",
+    updated: "2026-12-21", // fecha de la última revisión de los textos legales
+  },
   agent: {
     name: "Almudena Blanco Baranguaran",
     role: "Asesora inmobiliaria",

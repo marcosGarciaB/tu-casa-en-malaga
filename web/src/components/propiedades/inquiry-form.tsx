@@ -5,6 +5,7 @@ import { CheckCircle2, Loader2, Mail } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { submitInquiry } from "@/actions/inquiries";
 import { ConsentCheckbox, Honeypot, PublicField, publicInput } from "@/components/forms/public-fields";
+import { Link } from "@/i18n/navigation";
 import type { FormState } from "@/lib/public-forms";
 import { site } from "@/lib/site";
 
@@ -59,7 +60,14 @@ export function InquiryForm({ propertyId, title }: { propertyId?: string; title?
 
       <ConsentCheckbox
         error={fe.consent}
-        text={t("inquiryConsent", { name: site.name })}
+        text={t.rich("inquiryConsent", {
+          name: site.name,
+          link: (chunks) => (
+            <Link href="/legal/privacidad" target="_blank" className="font-medium text-foreground underline underline-offset-2">
+              {chunks}
+            </Link>
+          ),
+        })}
       />
 
       {state.error && (

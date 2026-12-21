@@ -57,6 +57,23 @@ export async function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {site.name} · TCM Real Estate
           </p>
+          <nav aria-label={t("legal")}>
+            <ul className="flex flex-wrap justify-end gap-x-4">
+              {(
+                [
+                  ["/legal/aviso-legal", "legalNotice"],
+                  ["/legal/privacidad", "privacy"],
+                  ["/legal/cookies", "cookies"],
+                ] as const
+              ).map(([href, key]) => (
+                <li key={href}>
+                  <Link href={href} className="inline-flex min-h-11 items-center hover:text-foreground">
+                    {t(key)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>
