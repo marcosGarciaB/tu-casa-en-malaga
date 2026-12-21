@@ -153,6 +153,14 @@ export async function getFilterOptions() {
   };
 }
 
+// Casas visibles en la web, solo con lo que necesita el sitemap.
+export async function getPublishedSlugs() {
+  return db
+    .select({ slug: properties.slug, updatedAt: properties.updatedAt })
+    .from(properties)
+    .where(isPublished);
+}
+
 export async function getPropertyBySlug(slug: string) {
   const [property] = await db
     .select()

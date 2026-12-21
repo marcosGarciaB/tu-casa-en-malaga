@@ -206,3 +206,9 @@ Debe verse una lista de 8 casas. Hay 10 de prueba, pero una está en borrador y 
 - `.env.local` nunca se sube a GitHub.
 - Los datos de prueba solo van al proyecto de Supabase de desarrollo.
 - Las versiones de `package.json` se eligieron sin poder instalar nada: si `npm install` da errores de versiones, avisar para ajustarlas.
+
+## Sitemap y robots (dev/sitemap-robots)
+
+- `/sitemap.xml` se genera solo desde la base de datos: portada, listados, opiniones y cada casa publicada (con su versión en español e inglés). Las casas en borrador o archivadas no salen. Las páginas legales se añaden cuando se una la rama `dev/legal-pages`.
+- `/robots.txt` permite todo menos `/admin` e indica dónde está el sitemap. En las versiones de prueba de Vercel (previews) bloquea todo para que no salgan en Google.
+- Cuando haya dominio, definir `NEXT_PUBLIC_SITE_URL` (ver `.env.example`) en Vercel.
