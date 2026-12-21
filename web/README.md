@@ -57,7 +57,8 @@ Código del proyecto. El modelo completo y las decisiones están en `../README.m
 
 **Fotos (fase 4):**
 
-- Carpeta pública `propiedades` en Supabase Storage, con permisos para subir y borrar solo con sesión iniciada. Se crea con `npm run db:storage` (SQL en `drizzle/sql/storage.sql`; ya ejecutado en desarrollo).
+- Carpeta pública `propiedades` en Supabase Storage, con permisos para subir, cambiar y borrar **solo para los emails de `ADMIN_EMAILS`** (antes valía cualquier usuario con sesión). Se crea o actualiza con `npm run db:storage` (SQL en `drizzle/sql/storage.sql`; `scripts/run-sql.ts` sustituye `{{ADMIN_EMAILS}}` por tu lista). Hay que ejecutarlo en cada proyecto de Supabase (desarrollo y producción) y repetirlo si cambia `ADMIN_EMAILS`.
+- `next.config.ts`: las imágenes solo se aceptan del Storage de tu proyecto (según `NEXT_PUBLIC_SUPABASE_URL`) y todas las páginas llevan cabeceras de seguridad (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`). Pendiente: una política CSP, primero en modo solo informe.
 - En la edición de cada casa, sección **Fotos**: elegir varias o arrastrarlas, máximo 30 por casa. El navegador las reduce antes de subirlas (2000 px, WebP 0,82; de 4-8 MB a unos 300-600 KB) y les quita los datos EXIF, incluida la ubicación GPS. Se suben de 3 en 3 directamente a Storage y se ve el progreso con el peso antes y después.
 - Cada foto: mover a izquierda o derecha, marcar como portada (estrella) y quitar (borra también el archivo). Si se quita la portada, pasa a serlo la primera.
 - Al crear una casa se abre su edición para añadir las fotos.
