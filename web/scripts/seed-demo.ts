@@ -15,6 +15,7 @@ import sharp from "sharp";
 import { eq, inArray } from "drizzle-orm";
 import { db } from "../src/db";
 import { properties, propertyImages, type NewProperty } from "../src/db/schema";
+import { assertSeedAllowed } from "./seed-guard";
 
 const SRC = path.resolve("../fotos-prueba");
 const OUT = path.resolve("public/demo");
@@ -244,6 +245,7 @@ async function compressPhotos() {
 }
 
 async function main() {
+  assertSeedAllowed();
   const photoNames = await compressPhotos();
 
   const archived = await db

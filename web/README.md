@@ -151,7 +151,7 @@ Comprobado el 22/11/2026 en Claude Code: `npm install` sin errores de versiones 
 1. Instalar dependencias: `npm install`
 2. Copiar `.env.example` como `.env.local` y poner en `DATABASE_URL` la cadena de conexión del proyecto de Supabase de desarrollo. Si da error de conexión, probar con la cadena del "Session pooler".
 3. Crear las tablas: `npm run db:push`
-4. Cargar las casas de prueba: `npm run db:seed`
+4. Cargar las casas de prueba: añadir `ALLOW_SEED=true` a tu `.env.local` (es el freno de seguridad: sin esa línea los scripts `db:seed` y `db:seed-demo` se niegan a ejecutarse, para no llenar nunca la web real de casas de prueba) y lanzar `npm run db:seed`
 5. Arrancar: `npm run dev` y abrir http://localhost:3000
 
 Debe verse una lista de 8 casas. Hay 10 de prueba, pero una está en borrador y otra reservada, y esas no se muestran: sirven para comprobar que el filtro de publicadas funciona.
