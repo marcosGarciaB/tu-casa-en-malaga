@@ -1,5 +1,6 @@
 // Datos de PRUEBA. Solo para el proyecto de desarrollo, nunca para producción.
 import { db } from "../src/db";
+import { assertSeedAllowed } from "./seed-guard";
 import { properties, type NewProperty } from "../src/db/schema";
 
 const rows: NewProperty[] = [
@@ -173,6 +174,7 @@ const rows: NewProperty[] = [
 ];
 
 async function main() {
+  assertSeedAllowed();
   const inserted = await db
     .insert(properties)
     .values(rows)
