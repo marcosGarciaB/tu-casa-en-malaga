@@ -46,7 +46,7 @@ export function Honeypot({ label = "No rellenes este campo" }: { label?: string 
   );
 }
 
-export function ConsentCheckbox({ error, text }: { error?: string; text: string }) {
+export function ConsentCheckbox({ error, text }: { error?: string; text: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
       <label className="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">

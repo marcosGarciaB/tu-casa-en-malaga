@@ -29,7 +29,11 @@
   },
   "footer": {
     "explore": "Explore",
-    "contact": "Contact"
+    "contact": "Contact",
+    "legal": "Legal",
+    "legalNotice": "Legal notice",
+    "privacy": "Privacy",
+    "cookies": "Cookies"
   },
   "common": {
     "sale": "For sale",
@@ -164,7 +168,7 @@
     "message": "Message",
     "honeypot": "Do not fill in this field",
     "checkFields": "Please check the highlighted fields.",
-    "inquiryConsent": "I agree that {name} may store this information to reply to my enquiry.",
+    "inquiryConsent": "I agree that {name} may store this information to reply to my enquiry, as described in the <link>privacy policy</link>.",
     "inquiryPrefill": "Hello, I'm interested in \"{title}\". ",
     "inquirySend": "Send question",
     "inquiryOkTitle": "Message sent!",
@@ -203,7 +207,7 @@
     "emailPlaceholder": "Not published",
     "text": "Your review",
     "textPlaceholder": "How was your experience?",
-    "consent": "I agree that {name} may publish my name and review on its website. My email will not be published.",
+    "consent": "I agree that {name} may publish my name and review on its website. My email is not published. More information in the <link>privacy policy</link>.",
     "send": "Send review",
     "okTitle": "Thank you for your review!",
     "okText": "We'll check it and it will appear on the website within a few days."
@@ -212,5 +216,8 @@
     "title": "We couldn't find this page",
     "text": "The link may be wrong or the page may no longer exist.",
     "button": "Go to home page"
+  },
+  "legal": {
+    "updated": "Last updated: {date}"
   }
 }

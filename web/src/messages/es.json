@@ -29,7 +29,11 @@
   },
   "footer": {
     "explore": "Explorar",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "legal": "Legal",
+    "legalNotice": "Aviso legal",
+    "privacy": "Privacidad",
+    "cookies": "Cookies"
   },
   "common": {
     "sale": "Venta",
@@ -164,7 +168,7 @@
     "message": "Mensaje",
     "honeypot": "No rellenes este campo",
     "checkFields": "Revisa los campos marcados.",
-    "inquiryConsent": "Acepto que {name} guarde estos datos para responder a mi consulta.",
+    "inquiryConsent": "Acepto que {name} guarde estos datos para responder a mi consulta, según la <link>política de privacidad</link>.",
     "inquiryPrefill": "Hola, me interesa \"{title}\". ",
     "inquirySend": "Enviar pregunta",
     "inquiryOkTitle": "¡Mensaje enviado!",
@@ -203,7 +207,7 @@
     "emailPlaceholder": "No se publica",
     "text": "Tu opinión",
     "textPlaceholder": "¿Qué tal fue la experiencia?",
-    "consent": "Acepto que {name} publique mi nombre y mi opinión en su web. El email no se publica.",
+    "consent": "Acepto que {name} publique mi nombre y mi opinión en su web. El email no se publica. Más información en la <link>política de privacidad</link>.",
     "send": "Enviar opinión",
     "okTitle": "¡Gracias por tu opinión!",
     "okText": "La revisaremos y aparecerá en la web en unos días."
@@ -212,5 +216,8 @@
     "title": "No encontramos esta página",
     "text": "Puede que el enlace esté mal o que la página ya no exista.",
     "button": "Ir al inicio"
+  },
+  "legal": {
+    "updated": "Última actualización: {date}"
   }
 }
