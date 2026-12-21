@@ -34,3 +34,14 @@ export function whatsappUrl(text: string) {
 export function phoneUrl() {
   return `tel:${site.phone.replace(/\s/g, "")}`;
 }
+
+// Dirección pública de la web (sin barra final), para el sitemap y robots.txt.
+// Se define en NEXT_PUBLIC_SITE_URL cuando haya dominio; mientras tanto, en Vercel
+// se usa la dirección de producción que da el propio Vercel.
+export function siteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return explicit.replace(/\/+$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (vercel) return `https://${vercel}`;
+  return "http://localhost:3000";
+}

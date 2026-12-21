@@ -207,8 +207,14 @@ Debe verse una lista de 8 casas. Hay 10 de prueba, pero una está en borrador y 
 - Los datos de prueba solo van al proyecto de Supabase de desarrollo.
 - Las versiones de `package.json` se eligieron sin poder instalar nada: si `npm install` da errores de versiones, avisar para ajustarlas.
 
-## Páginas legales (dev/legal-pages)
+## Páginas legales 
 
 - `/legal/aviso-legal`, `/legal/privacidad` y `/legal/cookies` (y `/en/...`). Los textos están en `src/content/legal.ts`: es un BORRADOR, hay que revisarlo con un gestor.
 - Los datos del titular (nombre, NIF, domicilio, registro) están en `src/lib/site.ts`, dentro de `legal`, como marcadores entre corchetes. Hay que sustituirlos antes de publicar.
 - Las casillas de consentimiento de los formularios enlazan a la política de privacidad, y el pie de página enlaza a las tres páginas.
+
+## Sitemap y robots 
+
+- `/sitemap.xml` se genera solo desde la base de datos: portada, listados, opiniones y cada casa publicada (con su versión en español e inglés). Las casas en borrador o archivadas no salen. También incluye las tres páginas legales.
+- `/robots.txt` permite todo menos `/admin` e indica dónde está el sitemap. En las versiones de prueba de Vercel (previews) bloquea todo para que no salgan en Google.
+- Cuando haya dominio, definir `NEXT_PUBLIC_SITE_URL` (ver `.env.example`) en Vercel.
