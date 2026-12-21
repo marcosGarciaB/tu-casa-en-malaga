@@ -10,13 +10,14 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { makeInquirySchema, toFieldErrors, type FormState } from "@/lib/public-forms";
+import { LIMITS, recentCount } from "@/lib/rate-limit";
 
 // Mensajes de error en el idioma del formulario (campo oculto "locale").
 async function formMessages(formData: FormData) {
   const raw = String(formData.get("locale") ?? "");
   const locale = hasLocale(routing.locales, raw) ? raw : routing.defaultLocale;
   const t = await getTranslations({ locale, namespace: "forms" });
-  const keys = ["errName", "errEmail", "errEmailOptional", "errPhone", "errMessage", "errConsent", "errRating", "errReview", "tooLong", "checkFields"] as const;
+  const keys = ["errName", "errEmail", "errEmailOptional", "errPhone", "errMessage", "errConsent", "errRating", "errReview", "tooLong", "checkFields", "tooManyRequests"] as const;
   return Object.fromEntries(keys.map((k) => [k, t(k)])) as Record<(typeof keys)[number], string>;
 }
 
@@ -35,6 +36,16 @@ export async function submitInquiry(_prev: FormState, formData: FormData): Promi
     return { error: m.checkFields, fieldErrors: toFieldErrors(parsed.error), values };
   }
   const { name, email, phone, message, propertyId } = parsed.data;
+
+  // Límite de envíos (ver lib/rate-limit.ts): por email y en total.
+  const L = LIMITS.inquiry;
+  const [fromThisEmail, fromAnyone] = await Promise.all([
+    recentCount(inquiries, inquiries.createdAt, L.perEmailWindowMs, eq(inquiries.email, email)),
+    recentCount(inquiries, inquiries.createdAt, L.totalWindowMs),
+  ]);
+  if (fromThisEmail >= L.perEmail || fromAnyone >= L.total) {
+    return { error: m.tooManyRequests, values };
+  }
 
   let reason = "Consulta general";
   if (propertyId) {

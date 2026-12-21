@@ -177,7 +177,8 @@
     "errConsent": "Necesitamos tu permiso para guardar estos datos.",
     "errRating": "Elige una puntuación.",
     "errReview": "Escribe al menos una frase.",
-    "tooLong": "Es demasiado largo."
+    "tooLong": "Es demasiado largo.",
+    "tooManyRequests": "Has enviado demasiados mensajes en poco tiempo. Inténtalo de nuevo más tarde o escríbenos por WhatsApp."
   },
   "reviews": {
     "metaTitle": "Opiniones de clientes",
