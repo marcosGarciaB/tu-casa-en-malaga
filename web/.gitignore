@@ -1,0 +1,18 @@
+# dependencias
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# claves y variables de entorno: nunca se suben
+.env
+.env.*
+!.env.example
+
+# varios
+.DS_Store
+*.log
+*.tsbuildinfo
+.vercel/

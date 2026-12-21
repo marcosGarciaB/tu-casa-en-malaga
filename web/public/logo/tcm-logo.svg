@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 980" role="img" aria-labelledby="t">
+  <title id="t">TCM Real Estate</title>
+  <!-- Recreado a partir de una foto del logo original (22/11/2026). -->
+  <g fill="none" stroke="#E2B227" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M212 398 L525 66 L862 390"/>
+    <path d="M660 36 V708"/>
+    <path d="M535 222 V888"/>
+    <path d="M404 326 V716"/>
+    <path d="M266 458 V588"/>
+    <path d="M794 450 V574"/>
+  </g>
+  <text x="68" y="900" font-family="Montserrat, 'Century Gothic', Futura, Arial, sans-serif" font-size="168" font-weight="400" fill="#2B2B2B" letter-spacing="4">TCM</text>
+  <text x="668" y="866" font-family="Montserrat, 'Century Gothic', Futura, Arial, sans-serif" font-size="66" font-weight="500" fill="#2B2B2B" letter-spacing="5">REAL ESTATE</text>
+</svg>
