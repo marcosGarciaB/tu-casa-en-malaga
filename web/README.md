@@ -218,3 +218,9 @@ Debe verse una lista de 8 casas. Hay 10 de prueba, pero una está en borrador y 
 - `/sitemap.xml` se genera solo desde la base de datos: portada, listados, opiniones y cada casa publicada (con su versión en español e inglés). Las casas en borrador o archivadas no salen. También incluye las tres páginas legales.
 - `/robots.txt` permite todo menos `/admin` e indica dónde está el sitemap. En las versiones de prueba de Vercel (previews) bloquea todo para que no salgan en Google.
 - Cuando haya dominio, definir `NEXT_PUBLIC_SITE_URL` (ver `.env.example`) en Vercel.
+
+## Páginas de error
+
+- `src/app/[locale]/error.tsx`: error en la web pública (en el idioma de la página), con "Reintentar" e "Ir al inicio". No enseña el detalle técnico, solo una referencia.
+- `src/app/admin/(panel)/error.tsx`: lo mismo dentro del panel, en español.
+- `src/app/global-error.tsx`: último recurso si falla el diseño base; va en español e inglés con estilos mínimos.

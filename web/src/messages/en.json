@@ -219,5 +219,12 @@
   },
   "legal": {
     "updated": "Last updated: {date}"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "text": "We couldn't load this page. Please try again in a moment.",
+    "retry": "Try again",
+    "home": "Go to home page",
+    "reference": "Reference"
   }
 }

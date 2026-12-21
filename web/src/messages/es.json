@@ -219,5 +219,12 @@
   },
   "legal": {
     "updated": "Última actualización: {date}"
+  },
+  "error": {
+    "title": "Algo ha fallado",
+    "text": "No hemos podido cargar esta página. Prueba otra vez en unos instantes.",
+    "retry": "Reintentar",
+    "home": "Ir al inicio",
+    "reference": "Referencia"
   }
 }
