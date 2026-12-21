@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
+import { getClientIp, isLoginBlocked, recordFailedLogin } from "@/lib/login-throttle";
 import { createSupabaseServer } from "@/lib/supabase/server";
 
 export type LoginState = { error?: string; email?: string };
@@ -27,17 +28,25 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
     return { error: parsed.error.issues[0]?.message, email };
   }
 
+  // Demasiados fallos seguidos: se corta antes de mirar la contraseña.
+  const ip = await getClientIp();
+  if (await isLoginBlocked(parsed.data.email, ip)) {
+    return { error: "Demasiados intentos fallidos. Espera 15 minutos y vuelve a probar.", email };
+  }
+
   const supabase = await createSupabaseServer();
   const { error } = await supabase.auth.signInWithPassword({
     email: parsed.data.email,
     password: parsed.data.password,
   });
   if (error) {
+    await recordFailedLogin(parsed.data.email, ip);
     // Mismo mensaje para email o contraseña incorrectos: no damos pistas.
     return { error: "Email o contraseña incorrectos.", email };
   }
 
   if (!(await getAdmin())) {
+    await recordFailedLogin(parsed.data.email, ip);
     await supabase.auth.signOut();
     return { error: "Esta cuenta no tiene acceso al panel.", email };
   }

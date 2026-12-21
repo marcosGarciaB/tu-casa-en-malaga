@@ -154,5 +154,18 @@ export const reviews = pgTable(
   ],
 ).enableRLS();
 
+// Intentos FALLIDOS de entrar al panel. Sirven para frenar a quien prueba contraseñas
+// una tras otra (ver src/lib/login-throttle.ts). No guarda contraseñas.
+export const loginAttempts = pgTable(
+  "login_attempts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    email: text("email").notNull(),
+    ip: text("ip"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("login_attempts_created_idx").on(t.createdAt)],
+).enableRLS();
+
 export type Property = typeof properties.$inferSelect;
 export type NewProperty = typeof properties.$inferInsert;

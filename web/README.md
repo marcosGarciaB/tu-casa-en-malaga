@@ -207,3 +207,9 @@ Debe verse una lista de 8 casas. Hay 10 de prueba, pero una está en borrador y 
 - `.env.local` nunca se sube a GitHub.
 - Los datos de prueba solo van al proyecto de Supabase de desarrollo.
 - Las versiones de `package.json` se eligieron sin poder instalar nada: si `npm install` da errores de versiones, avisar para ajustarlas.
+
+## Límite de intentos de login
+
+- Los intentos FALLIDOS de entrar al panel se guardan en la tabla `login_attempts` (email, IP y hora; nunca la contraseña). Con 5 fallos desde la misma IP, o 10 para el mismo email, en 15 minutos, el login se bloquea hasta que pase ese tiempo. Código en `src/lib/login-throttle.ts` y `src/actions/auth.ts`.
+- Hay que crear la tabla con `npm run db:push` (desarrollo y producción). Si falta, el login sigue funcionando y solo se pierde el freno.
+- Ajustes manuales en Supabase y Vercel: ver `../documentos/Ajustes de seguridad en Supabase y Vercel.md`.
